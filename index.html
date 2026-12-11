@@ -1,1 +1,1332 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Clikc IT Hub — Manage and Smart Institute</title>
+<style>
+  :root {
+    --sidebar-bg: #071126;
+    --sidebar-hover: #102042;
+    --sidebar-active: #162a57;
+    --sidebar-text: #cbd5e1;
+    --sidebar-muted: #64748b;
+    --main-bg: #f4f6fa;
+    --card-bg: #ffffff;
+    --border-color: #e5e7eb;
+    --text-main: #0f172a;
+    --text-sub: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --green-bg: #eefaf2;
+    --green-border: #86efac;
+    --green-text: #15803d;
+    --amber-bg: #fefce8;
+    --amber-text: #a16207;
+    --red-bg: #fef2f2;
+    --red-text: #b91c1c;
+    --purple-bg: #f5f3ff;
+    --purple-text: #6d28d9;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: var(--main-bg);
+    color: var(--text-main);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 248px;
+    min-width: 248px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 30;
+    transition: transform 0.25s ease;
+  }
+
+  .brand-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+
+  .admin-box {
+    margin: 12px 12px 6px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .admin-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1e293b;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .admin-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .admin-role {
+    font-size: 11px;
+    color: #fbbf24;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 1px;
+  }
+
+  .nav-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sidebar-muted);
+    padding: 12px 18px 5px;
+    text-transform: uppercase;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    margin: 1px 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    color: var(--sidebar-text);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: calc(100% - 16px);
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .nav-item:hover {
+    background: var(--sidebar-hover);
+    color: #ffffff;
+  }
+
+  .nav-item.active {
+    background: var(--sidebar-active);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #3b82f6;
+  }
+
+  .nav-icon {
+    width: 16px;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  /* Main Area */
+  .main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .mobile-topbar {
+    display: none;
+    background: var(--sidebar-bg);
+    color: #fff;
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .content-area {
+    padding: 22px 26px 32px;
+    max-width: 1380px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-top: 3px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .session-badge {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .dots-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* Export to Excel Box */
+  .export-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+
+  .export-box-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green-text);
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .export-box-desc {
+    font-size: 12.5px;
+    color: #374151;
+    margin-bottom: 12px;
+  }
+
+  .export-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .export-chip {
+    background: #ffffff;
+    border: 1px solid #86efac;
+    color: #166534;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .export-chip:hover {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a;
+  }
+
+  .export-note {
+    font-size: 11.5px;
+    color: #4b5563;
+  }
+
+  /* Report Cards Grid */
+  .reports-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .report-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    text-align: left;
+    width: 100%;
+  }
+
+  .report-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    border-color: #cbd5e1;
+  }
+
+  .card-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 3px;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.4;
+  }
+
+  /* Generic Cards, Stats, Tables & Forms for Sub-pages */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .stat-meta {
+    font-size: 11.5px;
+    color: var(--green-text);
+    margin-top: 4px;
+  }
+
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-success {
+    background: #16a34a;
+    color: #fff;
+  }
+
+  .btn-success:hover {
+    background: #15803d;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+  }
+
+  .btn-outline:hover {
+    background: #f8fafc;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .input, .select {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--text-main);
+  }
+
+  .input:focus, .select:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.25);
+    border-color: var(--primary);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .badge {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .badge-paid { background: #dcfce7; color: #166534; }
+  .badge-pending { background: #fee2e2; color: #991b1b; }
+  .badge-present { background: #dbeafe; color: #1e40af; }
+
+  /* Footer */
+  .footer {
+    background: #ffffff;
+    border-top: 1px solid var(--border-color);
+    padding: 11px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #475569;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-link {
+    color: #334155;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .footer-link:hover {
+    color: var(--primary);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 86vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-body {
+    padding: 18px;
+    overflow-y: auto;
+  }
+
+  .modal-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #f8fafc;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    z-index: 80;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 960px) {
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .mobile-topbar { display: flex; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translateX(-100%);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .reports-grid { grid-template-columns: 1fr; }
+    .content-area { padding: 16px; }
+  }
+
+  @media print {
+    .sidebar, .mobile-topbar, .footer, .no-print { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand-header">
+        <div class="brand-logo">DC</div>
+        <div>
+          <div class="brand-title">Data Clikc IT Hub</div>
+          <div class="brand-sub">Manage and Smart Institute</div>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <div class="admin-avatar">S</div>
+        <div>
+          <div class="admin-name">Super Administrator</div>
+          <div class="admin-role">★ Super Admin</div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">MAIN</div>
+      <button class="nav-item" data-page="dashboard"><span class="nav-icon">🏠</span> Dashboard</button>
+
+      <div class="nav-section-title">STUDENTS</div>
+      <button class="nav-item" data-page="enquiry"><span class="nav-icon">📋</span> Admission Enquiry</button>
+      <button class="nav-item" data-page="new-admission"><span class="nav-icon">➕</span> New Admission</button>
+      <button class="nav-item" data-page="all-students"><span class="nav-icon">👥</span> All Students</button>
+      <button class="nav-item" data-page="archive"><span class="nav-icon">🎓</span> Passed Out Archive</button>
+      <button class="nav-item" data-page="promotion"><span class="nav-icon">📈</span> Promotion</button>
+      <button class="nav-item" data-page="student-report"><span class="nav-icon">⭐</span> Student Report</button>
+
+      <div class="nav-section-title">FEES</div>
+      <button class="nav-item" data-page="fee-structure"><span class="nav-icon">📑</span> Fee Structure</button>
+      <button class="nav-item" data-page="fee-collection"><span class="nav-icon">🧾</span> Fee Collection</button>
+      <button class="nav-item" data-page="dues-collect"><span class="nav-icon">💵</span> Dues Fee Collect</button>
+      <button class="nav-item" data-page="whatsapp-reminder"><span class="nav-icon">💬</span> WhatsApp Reminder</button>
+      <button class="nav-item" data-page="fee-outstanding"><span class="nav-icon">⏳</span> Fee Outstanding</button>
+
+      <div class="nav-section-title">ACADEMICS</div>
+      <button class="nav-item" data-page="attendance"><span class="nav-icon">🗓️</span> Attendance</button>
+      <button class="nav-item" data-page="attendance-report"><span class="nav-icon">📊</span> Attendance Report</button>
+      <button class="nav-item" data-page="exams"><span class="nav-icon">📝</span> Exams</button>
+      <button class="nav-item" data-page="marks-entry"><span class="nav-icon">✍️</span> Marks Entry</button>
+      <button class="nav-item" data-page="class-result"><span class="nav-icon">🏅</span> Class Result</button>
+      <button class="nav-item" data-page="subjects"><span class="nav-icon">📚</span> Subjects</button>
+      <button class="nav-item" data-page="exam-schedule"><span class="nav-icon">🕒</span> Class-Wise Exam Schedule</button>
+
+      <div class="nav-section-title">FINANCE</div>
+      <button class="nav-item" data-page="expenses"><span class="nav-icon">📉</span> Expenses</button>
+      <button class="nav-item active" data-page="all-reports"><span class="nav-icon">📄</span> All Reports</button>
+      <button class="nav-item" data-page="income-expense"><span class="nav-icon">🔄</span> Income &amp; Expense</button>
+
+      <div class="nav-section-title">STAFF / PAYROLL</div>
+      <button class="nav-item" data-page="staff"><span class="nav-icon">🧑‍🏫</span> Staff Management</button>
+      <button class="nav-item" data-page="salary"><span class="nav-icon">💳</span> Salary Management</button>
+      <button class="nav-item" data-page="salary-report"><span class="nav-icon">📑</span> Salary Report</button>
+
+      <div class="nav-section-title">COMMUNICATION</div>
+      <button class="nav-item" data-page="notices"><span class="nav-icon">🔔</span> Notices</button>
+
+      <div class="nav-section-title">ADMIN</div>
+      <button class="nav-item" data-page="admin-settings"><span class="nav-icon">⚙️</span> Admin Settings</button>
+      <button class="nav-item" data-page="settings"><span class="nav-icon">🛠️</span> Settings</button>
+
+      <div class="nav-section-title">ACCOUNT</div>
+      <button class="nav-item" data-page="password-change"><span class="nav-icon">🔑</span> Password Change</button>
+      <button class="nav-item" data-page="logout"><span class="nav-icon">🚪</span> Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <div class="mobile-topbar">
+      <button class="menu-btn" id="menuToggle">☰</button>
+      <strong>Data Clikc IT Hub</strong>
+      <span style="font-size:12px;">2027-28</span>
+    </div>
+
+    <main class="content-area" id="appContent"></main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <span class="footer-link">📞 7713005729</span>
+        <span class="footer-link" onclick="showToast('Opening Institute Portal...')">🌐 Website</span>
+        <span class="footer-link" onclick="showToast('Opening YouTube Channel...')">▶️ YouTube</span>
+        <span class="footer-link" onclick="showToast('Opening YouTube Secondary...')">▶️ YouTube (2)</span>
+        <span class="footer-link" onclick="showToast('Opening Facebook Page...')">📘 Facebook</span>
+        <span class="footer-link" onclick="showToast('Opening Instagram Profile...')">📷 Instagram</span>
+      </div>
+      <div>Session: <strong id="footerSession">2027-28</strong></div>
+    </footer>
+  </div>
+
+  <!-- Report / Receipt Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size:16px;">Report Preview</h3>
+        <button class="btn btn-outline" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot no-print">
+        <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+        <button class="btn btn-success" id="modalDownloadBtn">⬇ Download CSV / Excel</button>
+        <button class="btn btn-primary" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const state = {
+    page: 'all-reports',
+    session: '2027-28',
+    students: [
+      { id: 'STU-101', name: 'Aarav Sharma', className: 'Class 10 - A', phone: '9876543210', fee: 2500, status: 'Paid', attendance: '94%' },
+      { id: 'STU-102', name: 'Priya Verma', className: 'Class 10 - A', phone: '9876543211', fee: 2500, status: 'Pending', attendance: '89%' },
+      { id: 'STU-103', name: 'Rohan Patel', className: 'Class 9 - B', phone: '9876543212', fee: 2200, status: 'Paid', attendance: '96%' },
+      { id: 'STU-104', name: 'Sneha Nair', className: 'Class 8 - A', phone: '9876543213', fee: 2000, status: 'Pending', attendance: '91%' },
+      { id: 'STU-105', name: 'Vikram Singh', className: 'Class 12 - Science', phone: '9876543214', fee: 3200, status: 'Paid', attendance: '88%' }
+    ],
+    expenses: [
+      { id: 'EXP-01', title: 'Monthly Building Rent', category: 'Rent', date: '2027-04-05', amount: 18000 },
+      { id: 'EXP-02', title: 'Electricity & Lab Internet', category: 'Utilities', date: '2027-04-08', amount: 4600 },
+      { id: 'EXP-03', title: 'Printing & Exam Sheets', category: 'Stationery', date: '2027-04-12', amount: 2350 }
+    ],
+    staff: [
+      { id: 'STF-01', name: 'Prof. Rajesh Kulkarni', role: 'Senior Faculty (Maths/CS)', salary: 28000, status: 'Paid' },
+      { id: 'STF-02', name: 'Ananya Deshmukh', role: 'Academic Coordinator', salary: 21000, status: 'Paid' },
+      { id: 'STF-03', name: 'Suresh Yadav', role: 'Lab & Admin Staff', salary: 14500, status: 'Pending' }
+    ]
+  };
+
+  const quickExports = [
+    { key: 'class-fee-summary', label: 'Class-wise Fee Summary', icon: '📊' },
+    { key: 'income-vs-expense', label: 'Income vs Expense', icon: '📈' },
+    { key: 'fees-collected', label: 'Fees Collected', icon: '💰' },
+    { key: 'day-wise-collection', label: 'Day-wise Collection', icon: '📅' },
+    { key: 'fee-defaulters', label: 'Fee Defaulters', icon: '⚠️' },
+    { key: 'session-wise-students', label: 'Session-wise Students', icon: '🎓' },
+    { key: 'expense-report', label: 'Expense Report', icon: '📉' },
+    { key: 'all-students', label: 'All Students', icon: '👥' },
+    { key: 'all-fee-transactions', label: 'All Fee Transactions', icon: '🧾' }
+  ];
+
+  const reportCards = [
+    {
+      key: 'class-fee-summary',
+      title: 'Class-wise Fee Summary',
+      desc: 'Class-wise collection, pending & percentage in one place.',
+      icon: '🏛️',
+      bg: '#fff7ed'
+    },
+    {
+      key: 'income-vs-expense',
+      title: 'Income vs Expense Report',
+      desc: 'Income vs Expenses — monthly comparison with charts.',
+      icon: '📈',
+      bg: '#f5f3ff'
+    },
+    {
+      key: 'fees-collected',
+      title: 'Fees Collected Report',
+      desc: 'View all fees collected by date range, mode, class.',
+      icon: '🪙',
+      bg: '#fefce8'
+    },
+    {
+      key: 'day-wise-collection',
+      title: 'Day-wise Collection Report',
+      desc: 'Date-wise collection details, collection for any date — with PDF print.',
+      icon: '🗓️',
+      bg: '#eff6ff'
+    },
+    {
+      key: 'fee-defaulters',
+      title: 'Fee Defaulters Report',
+      desc: 'Student list with pending fee dues.',
+      icon: '⚠️',
+      bg: '#fef2f2'
+    },
+    {
+      key: 'session-wise-students',
+      title: 'Session-wise Students Report',
+      desc: 'Class, gender, session-wise student report with CSV export.',
+      icon: '🎓',
+      bg: '#eef2ff'
+    },
+    {
+      key: 'attendance-report',
+      title: 'Attendance Report',
+      desc: 'Monthly attendance summary by class.',
+      icon: '📋',
+      bg: '#f0fdf4'
+    },
+    {
+      key: 'export-students-excel',
+      title: 'Export Students (Excel)',
+      desc: 'Download all student data as spreadsheet.',
+      icon: '📊',
+      bg: '#ecfeff'
+    },
+    {
+      key: 'export-fees-csv',
+      title: 'Export Fees CSV',
+      desc: 'Download all fee transaction data.',
+      icon: '📄',
+      bg: '#fefce8'
+    },
+    {
+      key: 'expense-report',
+      title: 'Expense Report',
+      desc: 'View monthly, school expenditure.',
+      icon: '💼',
+      bg: '#fdf2f8'
+    }
+  ];
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function buildReportRows(key) {
+    if (key === 'fee-defaulters') {
+      return {
+        headers: ['Student ID', 'Name', 'Class', 'Phone', 'Pending Due (₹)', 'Status'],
+        rows: state.students
+          .filter(s => s.status === 'Pending')
+          .map(s => [s.id, s.name, s.className, s.phone, s.fee, s.status])
+      };
+    }
+    if (key === 'expense-report' || key === 'income-vs-expense') {
+      return {
+        headers: ['Expense ID', 'Title', 'Category', 'Date', 'Amount (₹)'],
+        rows: state.expenses.map(e => [e.id, e.title, e.category, e.date, e.amount])
+      };
+    }
+    if (key === 'attendance-report') {
+      return {
+        headers: ['Student ID', 'Name', 'Class', 'Attendance', 'Session'],
+        rows: state.students.map(s => [s.id, s.name, s.className, s.attendance, state.session])
+      };
+    }
+    return {
+      headers: ['Student ID', 'Name', 'Class', 'Fee (₹)', 'Fee Status', 'Session'],
+      rows: state.students.map(s => [s.id, s.name, s.className, s.fee, s.status, state.session])
+    };
+  }
+
+  function downloadReportCsv(key, title) {
+    const { headers, rows } = buildReportRows(key);
+    const csvLines = [
+      headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','),
+      ...rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    ];
+    const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${key}_${state.session}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`Downloaded ${title || key} (${state.session})`);
+  }
+
+  function openReportModal(card) {
+    const { headers, rows } = buildReportRows(card.key);
+    document.getElementById('modalTitle').textContent = `${card.title} (${state.session})`;
+    document.getElementById('modalBody').innerHTML = `
+      <p style="font-size:13px;color:#64748b;margin-bottom:12px;">${card.desc}</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById('modalDownloadBtn').onclick = () => downloadReportCsv(card.key, card.title);
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  function renderAllReports() {
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">All Reports</h1>
+          <p class="page-subtitle">Generate and download various reports.</p>
+        </div>
+        <div class="header-right">
+          <button class="session-badge" onclick="cycleSession()" title="Click to switch academic session">
+            📅 ${state.session}
+          </button>
+          <div class="dots-indicator">
+            <span class="dot" style="background:#1e3a8a;"></span>
+            <span class="dot" style="background:#ef4444;"></span>
+            <span class="dot" style="background:#7c3aed;"></span>
+          </div>
+        </div>
+      </div>
+
+      <section class="export-box">
+        <div class="export-box-header">📊 Export to Excel</div>
+        <p class="export-box-desc">Download any report as an Excel (.xlsx) file with data in a clean, formatted manner. Ideal for analysis, backup and further processing.</p>
+        <div class="export-chips">
+          ${quickExports.map(item => `
+            <button class="export-chip" onclick="downloadReportCsv('${item.key}', '${item.label}')">
+              <span>${item.icon}</span> ${item.label}
+            </button>
+          `).join('')}
+        </div>
+        <div class="export-note">Attendance Report is also available in this report, being an All Report Excel sheet.</div>
+      </section>
+
+      <section class="reports-grid">
+        ${reportCards.map(card => `
+          <button class="report-card" onclick='openReportModal(${JSON.stringify(card).replace(/'/g, "&#39;")})'>
+            <div class="card-icon-box" style="background:${card.bg};">${card.icon}</div>
+            <div>
+              <div class="card-title">${card.title}</div>
+              <div class="card-desc">${card.desc}</div>
+            </div>
+          </button>
+        `).join('')}
+      </section>
+    `;
+  }
+
+  function renderDashboard() {
+    const collected = state.students.filter(s => s.status === 'Paid').reduce((a, b) => a + b.fee, 0);
+    const pending = state.students.filter(s => s.status === 'Pending').reduce((a, b) => a + b.fee, 0);
+    const totalExpense = state.expenses.reduce((a, b) => a + b.amount, 0);
+
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">Institute overview for academic session ${state.session}.</p>
+        </div>
+        <button class="btn btn-primary" onclick="navigate('all-reports')">📄 Go to All Reports</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Students</div>
+          <div class="stat-value">${state.students.length}</div>
+          <div class="stat-meta">Active enrolled students</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Fees Collected</div>
+          <div class="stat-value">₹${collected.toLocaleString()}</div>
+          <div class="stat-meta">Current session receipts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending Dues</div>
+          <div class="stat-value" style="color:#b91c1c;">₹${pending.toLocaleString()}</div>
+          <div class="stat-meta" style="color:#b91c1c;">${state.students.filter(s => s.status === 'Pending').length} defaulters</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Monthly Expenses</div>
+          <div class="stat-value">₹${totalExpense.toLocaleString()}</div>
+          <div class="stat-meta">Rent, utilities &amp; supplies</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Recent Student Fee Status</h2>
+          <button class="btn btn-outline" onclick="navigate('fee-collection')">Collect Fee</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Student Name</th><th>Class</th><th>Fee</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            ${state.students.map(s => `
+              <tr>
+                <td>${s.id}</td>
+                <td>${s.name}</td>
+                <td>${s.className}</td>
+                <td>₹${s.fee}</td>
+                <td><span class="badge ${s.status === 'Paid' ? 'badge-paid' : 'badge-pending'}">${s.status}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderStudentsView(mode) {
+    const isNew = mode === 'new-admission';
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">${isNew ? 'New Admission' : 'All Students'}</h1>
+          <p class="page-subtitle">${isNew ? 'Enroll a new student into Data Clikc IT Hub.' : 'Search, filter, and manage enrolled students.'}</p>
+        </div>
+        <button class="btn btn-success" onclick="downloadReportCsv('all-students', 'All Students')">⬇ Export CSV</button>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title" style="margin-bottom:12px;">Add Student</h2>
+        <form id="addStudentForm" class="form-grid" onsubmit="handleAddStudent(event)">
+          <div class="form-group">
+            <label>Student Name</label>
+            <input class="input" name="name" required placeholder="e.g. Kabir Joshi" />
+          </div>
+          <div class="form-group">
+            <label>Class / Batch</label>
+            <input class="input" name="className" required placeholder="e.g. Class 10 - A" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input class="input" name="phone" required placeholder="e.g. 9876543299" />
+          </div>
+          <div class="form-group">
+            <label>Monthly Fee (₹)</label>
+            <input class="input" type="number" name="fee" required value="2500" />
+          </div>
+          <div class="form-group">
+            <label>Fee Status</label>
+            <select class="select" name="status">
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">+ Save Admission</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <input class="input" id="studentSearch" placeholder="Search by name, ID, or class..." oninput="filterStudentsTable()" style="min-width:260px;" />
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="studentsTable">
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Class</th><th>Phone</th><th>Fee (₹)</th><th>Attendance</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              ${state.students.map(s => `
+                <tr>
+                  <td>${s.id}</td>
+                  <td>${s.name}</td>
+                  <td>${s.className}</td>
+                  <td>${s.phone}</td>
+                  <td>₹${s.fee}</td>
+                  <td>${s.attendance}</td>
+                  <td><span class="badge ${s.status === 'Paid' ? 'badge-paid' : 'badge-pending'}">${s.status}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFeeCollection() {
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Fee Collection</h1>
+          <p class="page-subtitle">Mark student fees as paid and generate receipts.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Student Name</th><th>Class</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            ${state.students.map((s, idx) => `
+              <tr>
+                <td>${s.id}</td>
+                <td>${s.name}</td>
+                <td>${s.className}</td>
+                <td>₹${s.fee}</td>
+                <td><span class="badge ${s.status === 'Paid' ? 'badge-paid' : 'badge-pending'}">${s.status}</span></td>
+                <td>
+                  ${s.status === 'Pending'
+                    ? `<button class="btn btn-success" onclick="markFeePaid(${idx})">Collect ₹${s.fee}</button>`
+                    : `<button class="btn btn-outline" onclick="showToast('Receipt generated for ${s.name}')">🧾 Receipt</button>`}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderGenericModule(title, subtitle) {
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">${title}</h1>
+          <p class="page-subtitle">${subtitle || 'Manage institute records for session ' + state.session + '.'}</p>
+        </div>
+        <button class="btn btn-outline" onclick="navigate('all-reports')">📄 View All Reports</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">${title} — Overview</h2>
+          <button class="btn btn-success" onclick="downloadReportCsv('all-students', '${title}')">⬇ Export CSV</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Code</th><th>Name / Item</th><th>Batch / Department</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            ${state.staff.map(st => `
+              <tr>
+                <td>${st.id}</td>
+                <td>${st.name}</td>
+                <td>${st.role}</td>
+                <td><span class="badge badge-present">${st.status}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderPage() {
+    const container = document.getElementById('appContent');
+    const titles = {
+      'enquiry': ['Admission Enquiry', 'Track prospective student inquiries.'],
+      'archive': ['Passed Out Archive', 'Records of graduated and passed-out batches.'],
+      'promotion': ['Promotion', 'Promote students to the next academic class.'],
+      'student-report': ['Student Report', 'Individual academic and fee performance summary.'],
+      'fee-structure': ['Fee Structure', 'Configure tuition and lab fee plans by class.'],
+      'dues-collect': ['Dues Fee Collect', 'Settle overdue balances quickly.'],
+      'whatsapp-reminder': ['WhatsApp Reminder', 'Send fee due reminders to parents.'],
+      'fee-outstanding': ['Fee Outstanding', 'Track unpaid balances across classes.'],
+      'attendance': ['Attendance', 'Mark daily student attendance.'],
+      'attendance-report': ['Attendance Report', 'Monthly attendance summary by class.'],
+      'exams': ['Exams', 'Manage term tests and examinations.'],
+      'marks-entry': ['Marks Entry', 'Enter subject marks for students.'],
+      'class-result': ['Class Result', 'View compiled class result sheets.'],
+      'subjects': ['Subjects', 'Manage courses and subject codes.'],
+      'exam-schedule': ['Class-Wise Exam Schedule', 'Timetables for upcoming exams.'],
+      'expenses': ['Expenses', 'Log daily and monthly institute expenses.'],
+      'income-expense': ['Income & Expense', 'Compare total collections against expenditures.'],
+      'staff': ['Staff Management', 'Manage teaching and non-teaching staff.'],
+      'salary': ['Salary Management', 'Process monthly staff payroll.'],
+      'salary-report': ['Salary Report', 'Download monthly salary disbursements.'],
+      'notices': ['Notices', 'Publish announcements for students and staff.'],
+      'admin-settings': ['Admin Settings', 'Manage super admin permissions.'],
+      'settings': ['Settings', 'General institute preferences.'],
+      'password-change': ['Password Change', 'Update account password.'],
+      'logout': ['Logout', 'Session status for Super Administrator.']
+    };
+
+    if (state.page === 'all-reports') {
+      container.innerHTML = renderAllReports();
+    } else if (state.page === 'dashboard') {
+      container.innerHTML = renderDashboard();
+    } else if (state.page === 'all-students' || state.page === 'new-admission') {
+      container.innerHTML = renderStudentsView(state.page);
+    } else if (state.page === 'fee-collection') {
+      container.innerHTML = renderFeeCollection();
+    } else {
+      const info = titles[state.page] || ['Module', 'Institute management module.'];
+      container.innerHTML = renderGenericModule(info[0], info[1]);
+    }
+  }
+
+  function navigate(pageKey) {
+    state.page = pageKey;
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.page === pageKey);
+    });
+    document.getElementById('sidebar').classList.remove('open');
+    renderPage();
+  }
+
+  function cycleSession() {
+    const sessions = ['2026-27', '2027-28', '2028-29'];
+    const next = sessions[(sessions.indexOf(state.session) + 1) % sessions.length];
+    state.session = next;
+    document.getElementById('footerSession').textContent = next;
+    renderPage();
+    showToast(`Active session switched to ${next}`);
+  }
+
+  function handleAddStudent(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const nextNum = 100 + state.students.length + 1;
+    state.students.unshift({
+      id: `STU-${nextNum}`,
+      name: fd.get('name'),
+      className: fd.get('className'),
+      phone: fd.get('phone'),
+      fee: Number(fd.get('fee')),
+      status: fd.get('status'),
+      attendance: '95%'
+    });
+    showToast(`Added ${fd.get('name')} to students`);
+    navigate('all-students');
+  }
+
+  function markFeePaid(index) {
+    state.students[index].status = 'Paid';
+    showToast(`Fee marked Paid for ${state.students[index].name}`);
+    renderPage();
+  }
+
+  function filterStudentsTable() {
+    const q = document.getElementById('studentSearch').value.toLowerCase();
+    document.querySelectorAll('#studentsTable tbody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.page));
+  });
+
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'modalBackdrop') closeModal();
+  });
+
+  renderPage();
+</script>
+</body>
+</html>
